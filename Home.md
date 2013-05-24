@@ -1,4 +1,4 @@
-Welcome to the GitList Help wiki!
+Welcome to the GitList Help wiki!!
 
 * [Customizing](https://github.com/klaussilveira/gitlist/wiki/Customizing)
 * [Troubleshooting](https://github.com/klaussilveira/gitlist/wiki/Troubleshooting)
