@@ -31,3 +31,18 @@ sudo restorecon -v /data/git/repositories
 ## Error: Compilation failed: missing )
 
 Make sure you are using the latest libpcre version. GitList requires at least 8.x.
+
+## Restrictive apache2 configuration (linux)
+
+You can face some issues if `AllowOverride` is disabled and/or `FollowSymLinks` option is off in your main configuration.
+To overcome this, create a file named `gitlist.conf` inside the `/etc/apache2/conf.d/` folder with this content :
+
+```apache
+Alias /gitlist /srv/www/htdocs/gitlist/
+<Directory /srv/www/htdocs/gitlist>
+  Options FollowSymLinks
+  AllowOverride All
+</Directory>
+```
+
+`/srv/www/htdocs/` is the default htdocs path on some GNU/Linux setups, you must change it to the actual `htdocs` base path if it is different.
