@@ -25,7 +25,9 @@ GIT_DIR=/home/git/repositories
 sudo semanage fcontext -a -t httpd_sys_rw_content_t $WWW_DIR/cache
 sudo restorecon -v $WWW_DIR/cache
 sudo chcon -R --reference=$WWW_DIR/src/GitList/Git/Client.php $GIT_DIR
-sudo restorecon -v /data/git/repositories
+# Allow the webserver to read, home directories have stricter default rules.
+sudo semanage fcontext -a -t httpd_sys_content_t $GIT_DIR
+sudo restorecon -v $GIT_DIR
 ```
 
 ## Error: Compilation failed: missing )
