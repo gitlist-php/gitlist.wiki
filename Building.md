@@ -3,6 +3,7 @@ You can build the latest master GitList in [vagrant](http://vagrantup.com) by cl
 
 ## Instructions
     git clone git://github.com/khornberg/vagrant-gitlist.git
+    cd vagrant-gitlist
     vagrant up
 
 ## PHP Quality Assurance Tools
