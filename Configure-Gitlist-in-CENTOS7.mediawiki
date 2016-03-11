@@ -1,0 +1,39 @@
+* Download gitlist stable version
+* Install it under '''''/var/www/html''''' Make sure that in the '''''httpd.conf''''' that directory has the following options:
+<source lang="apache">
+Options Indexes FollowSymLinks
+AllowOverride None
+Require all granted
+</source>
+If the repositories are in other directory, for example '''''/var/www''''' or '''''/home/repos''''' then you have to create a link from '''''/var/www/html''''' to the repo dir
+* Copy '''''config.ini-example''''' to '''''config.ini''''' and change the repositories and hidden properties to your likes:
+<source lang="ini">
+[git]
+client = '/usr/bin/git' ; Your git executable path
+default_branch = 'master' ; Default branch when HEAD is detached
+repositories[] = '/var/www/html/' ;Path to your repositories
+hidden[] = '/var/www/html/opcache-gui';You can hide repositories from GitList
+</source>
+* Edit '''''.htaccess''''' and change the '''''RewriteBase''''' url to /gitlist/ if you are going to use an '''''alias''''' directory instead of a '''''VirtualHost''''' (for example http://localhost/gitlist). If not leave commented:
+<source lang="apache">
+<IfModule mod_rewrite.c>
+    Options -MultiViews +SymLinksIfOwnerMatch
+    RewriteEngine On
+    RewriteBase /gitlist/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ index.php/$1 [L,NC]
+</IfModule>
+<Files config.ini>
+    order allow,deny
+    deny from all
+</Files>
+</source>
+* Edit '''''/etc/httpd/conf.d/gitlist.conf'''''
+<source lang="apache">
+Alias /gitlist /var/www/html/gitlist
+<Directory /var/www/html/gitlist/>
+        Options FollowSymLinks
+	AllowOverride All 
+</Directory>
+</source>
+* Restart httpd
