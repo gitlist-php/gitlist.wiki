@@ -1,5 +1,5 @@
 * Download gitlist stable version
-* Install it under '''''/var/www/html''''' Make sure that in the '''''httpd.conf''''' that directory has the following options:
+* Install it under '''''/var/www/html'''''  and make sure that in the '''''httpd.conf''''' that directory has the following options:
 <source lang="apache">
 Options Indexes FollowSymLinks
 AllowOverride None
